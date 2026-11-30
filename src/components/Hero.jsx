@@ -3,7 +3,7 @@ import { ArrowRight, Download } from 'lucide-react'
 
 // Quick stats shown under the buttons
 const stats = [
-  { value: '6+', label: 'Live Projects' },
+  { value: '7+', label: 'Live Projects' },
   { value: '1-2 wks', label: 'Typical MVP' },
   { value: '100%', label: 'Responsive' },
 ]
@@ -83,7 +83,7 @@ export default function Hero() {
           {/* Floating card on top of the avatar */}
           <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl border border-stone-100 px-5 py-4">
             <p className="text-xs text-stone-500">Latest project</p>
-            <p className="font-bold text-stone-900">Spice Route Restaurant</p>
+            <p className="font-bold text-stone-900">DiyarIQ — UAE PropTech AI</p>
           </div>
         </motion.div>
       </div>

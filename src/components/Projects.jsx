@@ -3,6 +3,14 @@ import { ExternalLink, Code2 } from 'lucide-react'
 
 // Your 6 projects. Replace the YOUR-...-LINK parts with real Vercel links.
 const projects = [
+    {
+    title: 'DiyarIQ — UAE AI PropTech Platform',
+    desc: 'Full-stack UAE real-estate marketplace & operations SaaS across 4 Emirates with 3D WebGL crystal themes, live maps, Ejari/Tawtheeq & ROI calculators, Supabase RLS vault, Python FastAPI backend, 6 languages (RTL) and Diyar Voice AI.',
+    tags: ['React', 'Python FastAPI', 'Three.js GLSL', 'Supabase RLS', 'Gemini AI'],
+    image: 'https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    live: 'https://diyariq-web.vercel.app/',
+    code: 'https://github.com/Daniyal-Dynihmind/diyariq-overview',
+  },
   {
     title: 'ClientFlow CRM',
     desc: 'B2B CRM and invoicing SaaS with live invoice preview, PDF export and branding.',
