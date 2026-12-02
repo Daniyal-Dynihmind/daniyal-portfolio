@@ -9,13 +9,16 @@ const contactInfo = {
   email: 'Daniyalrasheed5@gmail.com',
   whatsapp: '923232621608',
   whatsappDisplay: '+92 323 2621608',
+  whatsappUae: '9971 55 587 0325',
+  whatsappUaeDisplay: '+971 55 587 0325',
   linkedin: 'https://www.linkedin.com/in/daniyal-rasheed-2a99a7a2/',
-  location: 'UAE, Pakistan · Working globally',
+  location: 'Karachi, Pakistan · Working globally',
 }
 
 const channels = [
   { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, color: 'from-indigo-500 to-violet-500' },
-  { icon: MessageCircle, label: 'WhatsApp', value: contactInfo.whatsappDisplay, href: `https://wa.me/${contactInfo.whatsapp}`, color: 'from-emerald-500 to-teal-500', external: true },
+  { icon: MessageCircle, label: 'WhatsApp · Pakistan', value: contactInfo.whatsappDisplay, href: `https://wa.me/${contactInfo.whatsapp}`, color: 'from-emerald-500 to-teal-500', external: true },
+  { icon: MessageCircle, label: 'WhatsApp · UAE', value: contactInfo.whatsappUaeDisplay, href: `https://wa.me/${contactInfo.whatsappUae}`, color: 'from-teal-500 to-cyan-500', external: true },
   { icon: Link2, label: 'LinkedIn', value: 'Daniyal Rasheed', href: contactInfo.linkedin, color: 'from-sky-500 to-cyan-500', external: true },
 ]
 

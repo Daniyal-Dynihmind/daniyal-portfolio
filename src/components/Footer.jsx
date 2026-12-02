@@ -24,7 +24,8 @@ const services = [
 
 const socials = [
   { icon: Mail, label: 'Email', href: 'mailto:Daniyalrasheed5@gmail.com' },
-  { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/923232621608', external: true },
+  { icon: MessageCircle, label: 'WhatsApp · Pakistan', href: 'https://wa.me/923232621608', external: true },
+  { icon: MessageCircle, label: 'WhatsApp · UAE', href: 'https://wa.me/971555870325', external: true },
   { icon: Link2, label: 'LinkedIn', href: 'https://www.linkedin.com/in/daniyal-rasheed-2a99a7a2/', external: true },
   { icon: Code2, label: 'GitHub', href: 'https://github.com/Daniyal-Dynihmind', external: true },
 ]
@@ -108,12 +109,20 @@ export default function Footer() {
                 <a href="mailto:Daniyalrasheed5@gmail.com" className="hover:text-white transition break-all">Daniyalrasheed5@gmail.com</a>
               </li>
               <li className="flex items-start gap-2">
-                <MessageCircle size={16} className="mt-0.5 text-indigo-400" />
-                <a href="https://wa.me/923232621608" target="_blank" rel="noreferrer" className="hover:text-white transition">+92 323 2621608</a>
-              </li>
+  <MessageCircle size={16} className="mt-0.5 text-indigo-400" />
+  <a href="https://wa.me/923232621608" target="_blank" rel="noreferrer" className="hover:text-white transition">
+    +92 323 2621608 <span className="text-stone-500">· Pakistan</span>
+  </a>
+</li>
+<li className="flex items-start gap-2">
+  <MessageCircle size={16} className="mt-0.5 text-indigo-400" />
+  <a href="https://wa.me/971555870325" target="_blank" rel="noreferrer" className="hover:text-white transition">
+    +971 55 587 0325 <span className="text-stone-500">· UAE</span>
+  </a>
+</li>
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 text-indigo-400" />
-                <span>Karachi, Pakistan · Working globally</span>
+                <span>UAE, Pakistan · Working globally</span>
               </li>
               <li className="flex items-start gap-2">
                 <Clock size={16} className="mt-0.5 text-indigo-400" />
