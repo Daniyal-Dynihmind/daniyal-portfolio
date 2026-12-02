@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ArrowUpRight, CheckCircle2, Lightbulb, Target } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
+import { lift } from './motion'
 
 export default function CaseStudies() {
   // The case study currently open in the modal (null = closed)
@@ -33,7 +34,7 @@ export default function CaseStudies() {
           <p className="mt-4 text-stone-600">A closer look at the problem, approach and results behind my projects.</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {caseStudies.map((cs, i) => (
             <motion.button
               key={cs.id}
@@ -42,22 +43,23 @@ export default function CaseStudies() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="group text-left bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-2xl transition"
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              {...lift}
+              className="group relative hover:z-10 text-left bg-white/90 backdrop-blur rounded-3xl overflow-hidden border border-white shadow-sm hover:shadow-2xl transition-shadow flex flex-col"
             >
-              <div className="relative h-56 overflow-hidden bg-gradient-to-br from-indigo-400 to-pink-400">
+              <div className="relative h-36 overflow-hidden bg-gradient-to-br from-indigo-400 to-pink-400">
                 <img src={cs.image} alt={cs.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-indigo-700">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold text-white/95 leading-tight">
                   {cs.category}
                 </span>
               </div>
-              <div className="p-7">
-                <h3 className="text-2xl font-bold text-stone-900">{cs.title}</h3>
-                <p className="mt-2 text-stone-600">{cs.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600">
-                  Read case study <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition" />
+              <div className="p-5 flex flex-col flex-1">
+                <h3 className="text-lg font-bold text-stone-900 leading-snug">{cs.title}</h3>
+                <p className="mt-2 text-sm text-stone-600 line-clamp-3">{cs.summary}</p>
+                <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600">
+                  Read case study
+                  <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition" />
                 </span>
               </div>
             </motion.button>

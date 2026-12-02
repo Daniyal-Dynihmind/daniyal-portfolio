@@ -26,3 +26,33 @@ body {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(30px, -20px) scale(1.05); }
 }
+
+/* ===== Portfolio page background ===== */
+.mesh-blob {
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: mesh-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes mesh-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(60px, -40px) scale(1.12); }
+  100% { transform: translate(-40px, 50px) scale(0.94); }
+}
+
+.page-dots {
+  background-image: radial-gradient(rgb(99 102 241 / 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+@media (max-width: 768px) {
+  .mesh-blob { filter: blur(60px); opacity: 0.28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blob { animation: none; }
+}

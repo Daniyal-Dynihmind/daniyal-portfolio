@@ -1,6 +1,63 @@
 // Case study content. Edit text here to update the portfolio.
 // Note: Spice Route is a demo project built to showcase skills.
 export const caseStudies = [
+
+    {
+    id: 'dunehaven-reception-desk',
+    title: 'Dunehaven Reception Desk — AI Voice Receptionist',
+    category: 'AI Voice Agent · Automation · Full-Stack',
+    summary:
+      'An English-speaking AI receptionist for a Dubai clinic that answers callers directly on the website, checks live Google Calendar availability, confirms the exact time with the caller, books the appointment, emails the owner and lists every booking in a private dashboard.',
+    tags: ['Retell AI', 'n8n', 'Google Calendar', 'Supabase Edge Functions', 'React + Vite', 'Row Level Security'],
+    image: 'https://raw.githubusercontent.com/Daniyal-Dynihmind/dunehaven-reception-desk/main/docs/screenshots/popup-slots.png',
+    live: 'https://dunehaven-reception-desk.vercel.app/',
+    code: 'https://github.com/Daniyal-Dynihmind/dunehaven-reception-desk',
+    problem:
+      'Clinics, salons and service businesses miss calls while staff are busy with customers, and every missed call can be a missed booking. Most "AI receptionist" demos only talk about appointments: they cannot see the real calendar, so they either refuse to book or confirm times that are already taken.',
+    goals: [
+      'Answer common questions (hours, fees) and take bookings through a natural English voice conversation on the clinic website',
+      'Show live availability from the real clinic calendar, grouped by Morning, Afternoon and Evening in Dubai time',
+      'Never confirm a booking without an explicit "yes" from the caller, and never double-book a slot',
+      'Notify the owner instantly by email and give them a private dashboard, without exposing a single API key to the browser',
+    ],
+    approach:
+      'I designed the system around one principle: the calendar is the source of truth. A Retell AI voice agent ("Sara") runs the conversation and calls two tools, check_availability and book_appointment, which are n8n workflows behind header-authenticated webhooks. The booking workflow re-checks the slot, creates the Google Calendar event, saves the record to Supabase and emails the owner through Resend. On the website, a React + Vite reception panel fetches free/busy data for the selected day and starts in-page voice calls through a Supabase Edge Function that validates the origin, the date and a guest code, so Retell and n8n keys never leave the server. The owner dashboard uses Supabase Auth with an owner-only Row Level Security policy.',
+    features: [
+      'Frosted-glass reception panel with a date picker, Available / Busy / Past slots and Morning, Afternoon, Evening filters, all generated from live Google Calendar free/busy data',
+      'In-page voice calls via the Retell web SDK with a live state indicator (connecting, listening, Sara is speaking) and no redirects or third-party iframes',
+      'Confirm-before-book: Sara repeats the exact date and time and waits for a "yes"; a slot selected on the website is passed to her only as a preference, never as consent',
+      'Re-check-before-create booking workflow: availability is verified again before the event is written, the booking is saved to Supabase and the slot flips to Busy as soon as the call ends',
+      'Owner email with the appointment title, date and time in Dubai time, plus a private appointment book with instant search, daily totals and status badges',
+      'Fail-closed design: if the calendar cannot be reached, the UI says so instead of guessing that a slot is free',
+    ],
+    challenges: [
+      {
+        problem: 'Availability checks returned "free" for slots that were clearly booked: n8n read the requested times as UTC, so a 4 PM Dubai check actually looked at 8 PM, while the calendar itself displayed in Pakistan time during testing.',
+        solution:
+          'Standardised every timestamp as ISO with an explicit +04:00 offset and normalised it to UTC inside the workflow with Luxon before calling the free/busy API, then verified busy and free slots in both Dubai and Pakistan time before wiring the voice agent.',
+      },
+      {
+        problem: 'The voice agent reported slots as "unavailable" even though no calendar check had happened: the n8n test webhook only accepts one request after each manual run and was returning 404 "webhook not registered" to Retell.',
+        solution:
+          'Traced the tool call in the Retell call logs, moved both tools to published production webhooks with header authentication, and added explicit prompt rules so Sara says she could not verify the result on tool failure instead of guessing.',
+      },
+      {
+        problem: 'Mid-project, Retell deprecated the v2 web-call endpoint: the Edge Function started receiving HTTP 400 and calls could no longer start from the website.',
+        solution:
+          'Surfaced the exact provider error through structured logging, migrated the Edge Function to the v3 create-web-call endpoint, upgraded the browser SDK and forwarded the new connection details (call_id, access_token, transport, ice_servers) to startCall().',
+      },
+      {
+        problem: 'After a caller said "yes", the agent still replied that booking was not connected because an earlier restriction survived in its prompt, and the first Supabase insert failed with "permission denied for table bookings".',
+        solution:
+          'Rewrote the prompt as a strict tool protocol (check, repeat the date and time, wait for yes, call book_appointment once, confirm only on booked: true) and granted the server role scoped INSERT and SELECT on the bookings table while keeping Row Level Security enabled.',
+      },
+    ],
+    results: [
+      'End-to-end flow verified live: one voice call creates exactly one calendar event, one Supabase record and one owner email, and the booked slot shows as Busy on the next request',
+      'Every private key (Retell, n8n, Resend, Supabase service role) lives server-side; the browser only holds public configuration, protected by an origin allow-list and a guest code for paid voice minutes',
+      'Deployed on Vercel with Supabase Edge Functions and n8n workflows, with public source code and documented architecture, and built so a Twilio or Retell phone number can be attached to the same agent',
+    ],
+    },
     {
     id: 'diyariq-proptech',
     title: 'DiyarIQ — UAE AI PropTech Platform',
