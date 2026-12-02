@@ -12,7 +12,7 @@ const contactInfo = {
   whatsappUae: '9971 55 587 0325',
   whatsappUaeDisplay: '+971 55 587 0325',
   linkedin: 'https://www.linkedin.com/in/daniyal-rasheed-2a99a7a2/',
-  location: 'Karachi, Pakistan · Working globally',
+  location: 'UAE, Pakistan · Working globally',
 }
 
 const channels = [
